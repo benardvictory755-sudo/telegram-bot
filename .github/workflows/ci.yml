@@ -36,6 +36,9 @@ jobs:
       - name: Scan tracked files for secret-shaped strings
         run: npm run scan:secrets
 
+      - name: Check tracked root-level files
+        run: npm run check:root-files
+
   build:
     needs: scan-secrets
     runs-on: ubuntu-latest

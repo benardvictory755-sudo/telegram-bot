@@ -48,6 +48,9 @@ git config core.hooksPath .githooks
 ```
 
 This opt-in hook runs `scripts/pre-commit.mjs` on staged files prior to each commit.
+It rejects tracked root-level files not listed in
+`scripts/root-files-allowlist.mjs`; CI enforces the same reviewed allowlist with
+`npm run check:root-files`. Add a new root file to that list only after review.
 
 - `npm test` builds `src/` into `dist/` and then runs all suites
   (`tests/*.test.mjs`). It needs no network credentials.
